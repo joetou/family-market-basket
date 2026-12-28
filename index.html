@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183c31">
-<title>屋企買餸清單</title>
+<title>買送清單</title>
 <style>
 :root{color-scheme:light;--ink:#173c30;--muted:#53675b;--paper:#f6f7f0;--line:#dce6d9;--green:#367847;--lime:#dbeeac}
 *{box-sizing:border-box}
@@ -47,7 +47,7 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 .clear:disabled{opacity:.5;cursor:default}
 .empty{padding:16px 0 8px;text-align:center}
 .empty-icon{display:block;margin-bottom:4px;font-size:1.5rem}
-.basket ul{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;list-style:none;padding:0;margin:0}
+.basket ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0}
 .basket li{display:flex;align-items:center;justify-content:space-between;gap:3px;border:1px solid #c7dfef;border-radius:8px;background:#f4faff;padding-left:4px;font-size:.875rem;line-height:1.25;min-height:44px}
 .basket-item{flex:1;display:flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
 .basket .pic{background:transparent}
@@ -66,7 +66,7 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 </style>
 </head>
 <body>
-<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>屋企買餸清單</h1></div></header>
+<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>買送清單</h1></div></header>
 <main class="wrap layout">
 <div class="view-tabs" role="tablist" aria-label="買餸清單">
 <button type="button" id="menu-tab" role="tab" aria-controls="menu-panel" aria-selected="true">🥬 常用菜單</button>

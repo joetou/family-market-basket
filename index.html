@@ -13,32 +13,33 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #a34c24;outline-offset:3px}
 h1,h2,h3,p{margin:0}
 .wrap{width:min(1100px,100%);margin-inline:auto;padding-inline:clamp(14px,4vw,30px)}
-header{padding-top:clamp(12px,3vw,28px)}
-.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:240px;border-radius:26px;padding:clamp(22px,5vw,55px);background:#16392d;color:white}
+header{padding-top:10px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:74px;border-radius:15px;padding:10px 14px;background:#16392d;color:white}
 .hero-photo,.hero::after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .hero-photo{object-fit:cover;object-position:center 55%}
-.hero::after{content:"";background:linear-gradient(90deg,#122e25 7%,#122e25e8 30%,#122e2550 65%,transparent)}
-h1{font-size:clamp(1.75rem,5vw,3rem);letter-spacing:.035em;line-height:1.17}
-.hero p{margin-top:9px;color:#e6f0d9}
-.share,.clear{border-radius:24px;min-height:44px;padding:7px 15px;font-size:.875rem;font-weight:650}
-.share{margin-top:18px;background:var(--lime);border:0;color:var(--ink)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,315px);gap:clamp(16px,3vw,34px);padding-top:26px;padding-bottom:40px;align-items:start}
-.intro p{color:var(--muted);margin-top:3px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 2px}
-.tabs button{display:flex;align-items:center;gap:5px;min-height:44px;padding:6px 11px;background:#fff;border:1px solid var(--line);border-radius:24px;font-size:.875rem}
-.tabs [aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
-.group{margin-top:20px}
-.group h3{display:flex;align-items:center;gap:7px;font-size:1rem;margin-bottom:8px}
-.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.card{position:relative;display:flex;min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:16px}
+.hero::after{content:"";background:linear-gradient(90deg,#122e25 5%,#122e25e8 31%,#122e2540 85%)}
+h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
+.share,.clear{border-radius:24px;min-height:44px;padding:6px 12px;font-size:.875rem;font-weight:650;white-space:nowrap}
+.share{background:var(--lime);border:0;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,290px);gap:clamp(12px,2vw,24px);padding-top:14px;padding-bottom:24px;align-items:start}
+.menu-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menu-toolbar h2{font-size:1.15rem}
+#category{appearance:none;max-width:65%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.875rem;padding:5px 30px 5px 10px}
+#category:focus-visible{outline:3px solid #a34c24;outline-offset:2px}
+.category-control{position:relative;display:flex;justify-content:flex-end;flex:1;min-width:0}
+.category-control::after{content:"";pointer-events:none;position:absolute;right:12px;top:17px;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.group{margin-top:12px}
+.group h3{display:flex;align-items:center;gap:6px;font-size:.9375rem;margin-bottom:5px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.card{display:flex;min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:10px}
 .card.selected{border-color:#7a9e58;background:#eff6e6}
-.pick{width:100%;border:0;background:none;padding:7px;min-width:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.pick{display:flex;align-items:center;gap:5px;flex:1;min-width:0;min-height:44px;padding:3px 4px;border:0;background:none;text-align:left}
 .pick:focus-visible{outline-offset:-3px}
-.pic{display:grid;place-items:center;width:100%;height:68px;border-radius:10px;background:var(--tile,#e8f0e1);font-size:clamp(1.75rem,4vw,2.35rem);line-height:1}
-.card-name{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;min-height:35px;padding-left:2px;font-weight:650;font-size:.9375rem;overflow-wrap:anywhere}
-.mark{flex:0 0 23px;height:23px;border-radius:50%;background:#edf3e9;display:grid;place-items:center;font-size:1rem}
-.selected .mark{background:var(--green);color:white}
-.handle{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:36px;height:36px;border-radius:0 10px 0 12px;background:#ffffffdf;color:#3e5f4c;touch-action:none;cursor:grab;user-select:none}
+.pic{display:grid;place-items:center;flex:0 0 34px;min-height:32px;border-radius:6px;background:var(--tile,#e8f0e1);font-size:1.1rem;line-height:1;overflow-wrap:anywhere;text-align:center}
+.card-name{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;gap:2px;font-weight:650;font-size:.875rem;line-height:1.25;overflow-wrap:anywhere}
+.mark{flex:0 0 16px;text-align:center}
+.selected .mark{color:var(--green)}
+.handle{display:grid;place-items:center;flex:0 0 24px;color:#3e5f4c;background:#edf3e980;touch-action:none;cursor:grab;user-select:none}
 .basket{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;scroll-margin-top:14px}
 .basket.over,.dock.over{outline:3px solid #75a04b}
 .basket-top{display:flex;align-items:center;justify-content:space-between;gap:7px}
@@ -55,19 +56,20 @@ h1{font-size:clamp(1.75rem,5vw,3rem);letter-spacing:.035em;line-height:1.17}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:830px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){
- .layout{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
- .hero{min-height:190px;border-radius:19px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:10px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .hero{min-height:62px;padding:7px 10px}
  .hero::after{background:linear-gradient(90deg,#122e25 3%,#122e25d9 42%,#122e2540)}
  .hero-photo{object-position:57% 50%}
  .basket{position:static;scroll-margin-bottom:90px}
- .dock{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:2;display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:28px;padding:13px;box-shadow:0 4px 18px #183c3140;font-weight:700}
+ .dock{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:2;display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:28px;padding:10px;box-shadow:0 4px 18px #183c3140;font-weight:700}
 }
+@media(max-width:360px){#category{max-width:100%}.pic{flex-basis:28px;font-size:1rem}.handle{flex-basis:20px}}
 </style>
 </head>
 <body>
-<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>屋企買餸清單</h1><p>出街買餸前，揀好今次要買嘅食材。</p><button class="share" id="share">分享網頁</button></div></header>
+<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>屋企買餸清單</h1><button class="share" id="share">分享網頁</button></div></header>
 <main class="wrap layout">
-<section aria-labelledby="menu-title"><div class="intro"><h2 id="menu-title">常用菜單</h2><p>撳食材加入，或者捉住 ⠿ 拖去購物籃。</p></div><nav class="tabs" aria-label="食材分類"></nav><div id="menu"></div></section>
+<section aria-labelledby="menu-title"><div class="menu-toolbar"><h2 id="menu-title">常用菜單</h2><div class="category-control"><label class="sr" for="category">食材分類</label><select id="category"></select></div></div><p class="sr" id="menu-help">撳食材加入購物籃，或者用 ⠿ 拖入。</p><div id="menu" aria-describedby="menu-help"></div></section>
 <section class="basket" id="basket" aria-labelledby="basket-title"><div class="basket-top"><h2 id="basket-title" tabindex="-1">今次購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
 </main>
 <a class="dock" href="#basket">🧺 睇購物籃</a>
@@ -101,13 +103,14 @@ const menu = document.querySelector('#menu');
 const contents = document.querySelector('#contents');
 const clear = document.querySelector('#clear');
 const status = document.querySelector('#status');
-const tabs = document.querySelector('.tabs');
+const category = document.querySelector('#category');
 const dock = document.querySelector('.dock');
-let active = '全部';
+category.replaceChildren(...[...groups,{name:'全部',icon:'🧺'}].map(({name,icon})=>new Option(icon+' '+name,name)));
+category.value=window.matchMedia('(max-width: 690px)').matches?groups[0].name:'全部';
 let drag;
 function renderMenu(){
- tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===active)));
- menu.innerHTML = groups.filter(g=>active==='全部'||g.name===active).map(g=>`<section class="group"><h3><span aria-hidden="true">${g.icon}</span>${g.name}</h3><div class="items" style="--tile:${g.color}">${g.items.map(({id,icon,label})=>`<div class="card" data-id="${id}"><button class="pick" type="button"><span class="pic" aria-hidden="true">${icon}</span><span class="card-name"><span>${label}</span><span class="mark" aria-hidden="true"></span></span></button><span class="handle" aria-hidden="true">⠿</span></div>`).join('')}</div></section>`).join('');
+ const active = category.value;
+ menu.innerHTML = groups.filter(g=>active==='全部'||g.name===active).map(g=>`<section class="group"><h3><span aria-hidden="true">${g.icon}</span>${g.name}</h3><div class="items" style="--tile:${g.color}">${g.items.map(({id,icon,label})=>`<div class="card" data-id="${id}"><button class="pick" type="button"><span class="pic" aria-hidden="true">${icon}</span><span class="card-name"><span>${label}</span><span class="mark" aria-hidden="true"></span></span></button><span class="handle" aria-hidden="true" title="拖入購物籃">⠿</span></div>`).join('')}</div></section>`).join('');
  updateCards();
 }
 function updateCards(){
@@ -142,13 +145,7 @@ function remove(id){
  basket.delete(id);
  refresh('已移除'+items.get(id).label);
 }
-[{name:'全部',icon:'🧺'},...groups].forEach(({name,icon})=>{
- const button=document.createElement('button');
- button.dataset.category=name;
- button.innerHTML=`<span aria-hidden="true">${icon}</span>${name}`;
- button.onclick=()=>{active=name;renderMenu();};
- tabs.append(button);
-});
+category.addEventListener('change',renderMenu);
 menu.addEventListener('click',event=>{
  const button=event.target.closest('.pick');
  if(!button)return;

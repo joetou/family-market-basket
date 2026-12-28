@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#183c31">
 <title>屋企買餸清單</title>
 <style>
-:root{color-scheme:light;--ink:#173c30;--muted:#53675b;--paper:#f6f7f0;--line:#dce6d9;--green:#174637;--lime:#dbeeac}
+:root{color-scheme:light;--ink:#173c30;--muted:#53675b;--paper:#f6f7f0;--line:#dce6d9;--green:#367847;--lime:#dbeeac}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,"PingFang HK","Microsoft JhengHei",sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -30,7 +30,7 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 .group h3{display:flex;align-items:center;gap:6px;font-size:.9375rem;margin-bottom:5px}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .card{display:flex;min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:10px}
-.card.selected{border-color:#174637;background:#174637;color:white}
+.card.selected{border-color:var(--green);background:var(--green);color:white}
 .pick{display:flex;align-items:center;gap:5px;flex:1;min-width:0;min-height:44px;padding:3px 4px;border:0;background:none;text-align:left}
 .pick:focus-visible{outline-offset:-3px}
 .pic{display:grid;place-items:center;flex:0 0 34px;min-height:32px;border-radius:6px;background:var(--tile,#e8f0e1);font-size:1.1rem;line-height:1;overflow-wrap:anywhere;text-align:center}
@@ -47,9 +47,9 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 .clear:disabled{opacity:.5;cursor:default}
 .empty{padding:16px 0 8px;text-align:center}
 .empty-icon{display:block;margin-bottom:4px;font-size:1.5rem}
-.basket ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0}
+.basket ul{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;list-style:none;padding:0;margin:0}
 .basket li{display:flex;align-items:center;justify-content:space-between;gap:3px;border:1px solid #c7dfef;border-radius:8px;background:#f4faff;padding-left:4px;font-size:.875rem;line-height:1.25;min-height:44px}
-.basket-item{display:flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.basket-item{flex:1;display:flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
 .basket .pic{background:transparent}
 .remove{border:0;background:none;min-height:44px;width:32px;flex-shrink:0;font-size:1.25rem}
 .ghost{position:fixed;pointer-events:none;z-index:5;background:var(--lime);padding:8px 12px;border-radius:20px;transform:translate(10px,-115%);box-shadow:0 3px 12px #183c3140}
@@ -73,7 +73,7 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 <button type="button" id="basket-tab" role="tab" aria-controls="basket" aria-selected="false" tabindex="-1">🧺 購物籃</button>
 </div>
 <section id="menu-panel" role="tabpanel" aria-labelledby="menu-tab" tabindex="0"><p class="sr" id="menu-help">撳食材加入購物籃，或者捉住 ⠿ 拖到購物籃分頁。</p><div id="menu" aria-describedby="menu-help"></div></section>
-<section class="basket" id="basket" role="tabpanel" aria-labelledby="basket-tab" tabindex="0" hidden><div class="basket-top"><h2 id="basket-title" tabindex="-1">今次購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
+<section class="basket" id="basket" role="tabpanel" aria-labelledby="basket-tab" tabindex="0" hidden><div class="basket-top"><h2 id="basket-title" tabindex="-1">購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
 </main>
 <div class="sr" id="status" role="status"></div>
 <script>
@@ -109,13 +109,21 @@ const menuTab = document.querySelector('#menu-tab');
 const basketTab = document.querySelector('#basket-tab');
 const menuPanel = document.querySelector('#menu-panel');
 const basketPanel = document.querySelector('#basket');
-const photos = {
- '0-3':'lettuce','0-6':'cabbage','1-1':'cauliflower','1-3':'celery','4-0':'daikon'
-};
+const photos = [
+ ['romaine','baby-napa','choy-sum','lettuce','bok-choy','gai-lan','cabbage','pea-shoots'],
+ ['broccoli','cauliflower','asparagus','celery','garlic-scapes','yellow-chives','snow-peas','green-beans'],
+ ['hairy-gourd','luffa','bitter-melon','eggplant','cucumber'],
+ ['bell-peppers','tomato','cherry-tomatoes','corn','baby-corn'],
+ ['daikon','carrot','sweet-potato','potatoes','mushrooms'],
+ ['onion','shallots','garlic','ginger','spring-onions','leek','cilantro','rosemary-thyme'],
+ ['apples','papaya'],
+ ['winter-melon','mature-cucumber','sugarcane','watercress-carrot','gourd-corn','mustard-sweet-potato','fish','pork','chicken']
+];
 let drag;
 function foodIcon(id, icon){
- const photo = photos[id];
- return `<span class="pic" aria-hidden="true">${photo?`<img class="produce" src="produce/${photo}.webp" alt="" width="32" height="32">`:icon}</span>`;
+ const [group,index] = id.split('-');
+ const photo = photos[group][index];
+ return `<span class="pic" aria-hidden="true">${photo?`<img class="produce" src="produce/${photo}.webp" alt="" width="32" height="32" loading="lazy">`:icon}</span>`;
 }
 function showTab(tab){
  const showMenu = tab === menuTab;
@@ -187,7 +195,7 @@ contents.addEventListener('click',event=>{
  (contents.querySelector('.remove')||document.querySelector('#basket-title')).focus();
 });
 clear.onclick=()=>{
- if(!confirm('清空今次購物籃？'))return;
+ if(!confirm('清空購物籃？'))return;
  basket.clear();
  refresh('已清空購物籃');
  document.querySelector('#basket-title').focus();

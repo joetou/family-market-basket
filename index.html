@@ -19,68 +19,70 @@ header{padding-top:10px}
 .hero-photo{object-fit:cover;object-position:center 55%}
 .hero::after{content:"";background:linear-gradient(90deg,#122e25 5%,#122e25e8 31%,#122e2540 85%)}
 h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
-.share,.clear{border-radius:24px;min-height:44px;padding:6px 12px;font-size:.875rem;font-weight:650;white-space:nowrap}
-.share{background:var(--lime);border:0;color:var(--ink)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,290px);gap:clamp(12px,2vw,24px);padding-top:14px;padding-bottom:24px;align-items:start}
-.menu-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.menu-toolbar h2{font-size:1.15rem}
-#category{appearance:none;max-width:65%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.875rem;padding:5px 30px 5px 10px}
-#category:focus-visible{outline:3px solid #a34c24;outline-offset:2px}
-.category-control{position:relative;display:flex;justify-content:flex-end;flex:1;min-width:0}
-.category-control::after{content:"";pointer-events:none;position:absolute;right:12px;top:17px;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.view-tabs{position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:#e7ede2;border-radius:13px;margin-bottom:10px}
+.view-tabs button{min-height:44px;border:0;border-radius:9px;background:none;font-weight:700}
+.view-tabs [aria-selected=true]{background:var(--green);color:white}
+#basket-tab{color:#194561}
+#basket-tab[aria-selected=true]{background:#c5e3f8}
+#basket-tab.over{outline:3px solid #4582ab;outline-offset:-2px}
+.layout{padding-top:10px;padding-bottom:24px}
 .group{margin-top:12px}
 .group h3{display:flex;align-items:center;gap:6px;font-size:.9375rem;margin-bottom:5px}
 .items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .card{display:flex;min-width:0;overflow:hidden;background:white;border:1px solid var(--line);border-radius:10px}
-.card.selected{border-color:#7a9e58;background:#eff6e6}
+.card.selected{border-color:#174637;background:#174637;color:white}
 .pick{display:flex;align-items:center;gap:5px;flex:1;min-width:0;min-height:44px;padding:3px 4px;border:0;background:none;text-align:left}
 .pick:focus-visible{outline-offset:-3px}
 .pic{display:grid;place-items:center;flex:0 0 34px;min-height:32px;border-radius:6px;background:var(--tile,#e8f0e1);font-size:1.1rem;line-height:1;overflow-wrap:anywhere;text-align:center}
 .card-name{display:flex;align-items:center;justify-content:space-between;flex:1;min-width:0;gap:2px;font-weight:650;font-size:.875rem;line-height:1.25;overflow-wrap:anywhere}
 .mark{flex:0 0 16px;text-align:center}
-.selected .mark{color:var(--green)}
+.selected .mark{color:var(--lime)}
+.selected .handle{background:#ffffff1c;color:white}
 .handle{display:grid;place-items:center;flex:0 0 24px;color:#3e5f4c;background:#edf3e980;touch-action:none;cursor:grab;user-select:none}
-.basket{position:sticky;top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;scroll-margin-top:14px}
-.basket.over,.dock.over{outline:3px solid #75a04b}
+.produce{width:100%;height:32px;object-fit:contain;display:block}
+.basket{background:#e1f0fb;color:#194561;border:1px solid #bad9ee;border-radius:15px;padding:12px}
 .basket-top{display:flex;align-items:center;justify-content:space-between;gap:7px}
-.basket-top h2{font-size:1.2rem}
-.clear{border:1px solid var(--line);background:white}
-.clear:disabled{opacity:.48;cursor:default}
-.empty{padding:20px 0 8px;color:var(--muted);text-align:center}
-.empty-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#edf3e9;margin:0 auto 8px;font-size:2rem}
-.basket ul{list-style:none;padding:0;margin:0}
-.basket li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e6ebdf}
-.remove{border:0;background:none;min-height:44px;min-width:44px;font-size:1.25rem}
-.dock{display:none}
+.basket-top h2{font-size:1.1rem}
+.clear{min-height:44px;padding:5px 12px;border:1px solid #bad9ee;border-radius:10px;background:white;font-size:.875rem;font-weight:650}
+.clear:disabled{opacity:.5;cursor:default}
+.empty{padding:16px 0 8px;text-align:center}
+.empty-icon{display:block;margin-bottom:4px;font-size:1.5rem}
+.basket ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0}
+.basket li{display:flex;align-items:center;justify-content:space-between;gap:3px;border:1px solid #c7dfef;border-radius:8px;background:#f4faff;padding-left:4px;font-size:.875rem;line-height:1.25;min-height:44px}
+.basket-item{display:flex;align-items:center;gap:4px;min-width:0;overflow-wrap:anywhere}
+.basket .pic{background:transparent}
+.remove{border:0;background:none;min-height:44px;width:32px;flex-shrink:0;font-size:1.25rem}
 .ghost{position:fixed;pointer-events:none;z-index:5;background:var(--lime);padding:8px 12px;border-radius:20px;transform:translate(10px,-115%);box-shadow:0 3px 12px #183c3140}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:830px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:690px){
- .layout{grid-template-columns:minmax(0,1fr);gap:12px;padding-top:10px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .layout{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  .hero{min-height:62px;padding:7px 10px}
  .hero::after{background:linear-gradient(90deg,#122e25 3%,#122e25d9 42%,#122e2540)}
  .hero-photo{object-position:57% 50%}
- .basket{position:static;scroll-margin-bottom:90px}
- .dock{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:14px;right:14px;z-index:2;display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border-radius:28px;padding:10px;box-shadow:0 4px 18px #183c3140;font-weight:700}
+ .view-tabs{position:fixed;inset:auto 10px max(8px,env(safe-area-inset-bottom));margin:0;box-shadow:0 3px 15px #183c3133}
 }
-@media(max-width:360px){#category{max-width:100%}.pic{flex-basis:28px;font-size:1rem}.handle{flex-basis:20px}}
+@media(max-width:360px){.pic{flex-basis:28px;font-size:1rem}.handle{flex-basis:20px}}
 </style>
 </head>
 <body>
-<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>屋企買餸清單</h1><button class="share" id="share">分享網頁</button></div></header>
+<header class="wrap"><div class="hero"><img class="hero-photo" src="market.webp" alt="" width="1200" height="600" fetchpriority="high"><h1>屋企買餸清單</h1></div></header>
 <main class="wrap layout">
-<section aria-labelledby="menu-title"><div class="menu-toolbar"><h2 id="menu-title">常用菜單</h2><div class="category-control"><label class="sr" for="category">食材分類</label><select id="category"></select></div></div><p class="sr" id="menu-help">撳食材加入購物籃，或者用 ⠿ 拖入。</p><div id="menu" aria-describedby="menu-help"></div></section>
-<section class="basket" id="basket" aria-labelledby="basket-title"><div class="basket-top"><h2 id="basket-title" tabindex="-1">今次購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
+<div class="view-tabs" role="tablist" aria-label="買餸清單">
+<button type="button" id="menu-tab" role="tab" aria-controls="menu-panel" aria-selected="true">🥬 常用菜單</button>
+<button type="button" id="basket-tab" role="tab" aria-controls="basket" aria-selected="false" tabindex="-1">🧺 購物籃</button>
+</div>
+<section id="menu-panel" role="tabpanel" aria-labelledby="menu-tab" tabindex="0"><p class="sr" id="menu-help">撳食材加入購物籃，或者捉住 ⠿ 拖到購物籃分頁。</p><div id="menu" aria-describedby="menu-help"></div></section>
+<section class="basket" id="basket" role="tabpanel" aria-labelledby="basket-tab" tabindex="0" hidden><div class="basket-top"><h2 id="basket-title" tabindex="-1">今次購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
 </main>
-<a class="dock" href="#basket">🧺 睇購物籃</a>
 <div class="sr" id="status" role="status"></div>
 <script>
 const groups = [
  ['葉菜','🥬 生菜|🥬 娃娃菜|🌿 菜心|🥬 生菜包|🥬 白菜|🌿 芥蘭|🥬 椰菜|🌱 豆苗'],
  ['花菜、莖菜同豆類','🥦 西蘭花|🥦 椰菜花|🌱 蘆筍|🌿 西芹|🌱 蒜心|🌱 韭黃|🫛 荷蘭豆|🫛 四季豆'],
- ['瓜類','🥒 節瓜（細）|🥒 勝瓜|🥒 苦瓜|🍆 茄瓜|🥒 沙律青瓜（細）'],
+ ['瓜類','🥒 節瓜|🥒 勝瓜|🥒 苦瓜|🍆 茄瓜|🥒 沙律青瓜'],
  ['椒類、番茄同粟米','🫑 三色椒|🍅 番茄|🍅 番茄仔|🌽 粟米|🌽 粟米仔'],
- ['根莖同菇類','🥕 白蘿蔔|🥕 紅蘿蔔（有泥）|🍠 番薯（細）|🥔 薯仔|🍄 蘑菇'],
+ ['根莖同菇類','🥕 白蘿蔔|🥕 紅蘿蔔（有泥）|🍠 番薯|🥔 薯仔|🍄 蘑菇'],
  ['辛香料同香草','🧅 洋蔥|🧅 乾蔥|🧄 蒜頭|🫚 薑|🌱 蔥|🌱 京蔥|🌿 芫荽|🌿 香草（迷迭香、百里香）'],
  ['生果','🍎 蘋果（艾菲、黃林）|🍈 木瓜'],
  ['湯類','🥒 冬瓜|🥒 老黃瓜|🎋 蔗|🥬🥕 西洋菜＋紅蘿蔔|🥒🌽 節瓜＋粟米|🥬🍠 大芥菜＋紫番薯|🐟 魚湯料|🐖 豬肉湯料|🐔 雞湯料']
@@ -103,14 +105,41 @@ const menu = document.querySelector('#menu');
 const contents = document.querySelector('#contents');
 const clear = document.querySelector('#clear');
 const status = document.querySelector('#status');
-const category = document.querySelector('#category');
-const dock = document.querySelector('.dock');
-category.replaceChildren(...[...groups,{name:'全部',icon:'🧺'}].map(({name,icon})=>new Option(icon+' '+name,name)));
-category.value=window.matchMedia('(max-width: 690px)').matches?groups[0].name:'全部';
+const menuTab = document.querySelector('#menu-tab');
+const basketTab = document.querySelector('#basket-tab');
+const menuPanel = document.querySelector('#menu-panel');
+const basketPanel = document.querySelector('#basket');
+const photos = {
+ '0-3':'lettuce','0-6':'cabbage','1-1':'cauliflower','1-3':'celery','4-0':'daikon'
+};
 let drag;
+function foodIcon(id, icon){
+ const photo = photos[id];
+ return `<span class="pic" aria-hidden="true">${photo?`<img class="produce" src="produce/${photo}.webp" alt="" width="32" height="32">`:icon}</span>`;
+}
+function showTab(tab){
+ const showMenu = tab === menuTab;
+ menuTab.setAttribute('aria-selected',String(showMenu));
+ basketTab.setAttribute('aria-selected',String(!showMenu));
+ menuTab.tabIndex = showMenu ? 0 : -1;
+ basketTab.tabIndex = showMenu ? -1 : 0;
+ menuPanel.hidden = !showMenu;
+ basketPanel.hidden = showMenu;
+ window.scrollTo(0,0);
+}
+for(const tab of [menuTab,basketTab]){
+ tab.onclick=()=>showTab(tab);
+ tab.onkeydown=event=>{
+  const target = event.key==='Home' ? menuTab : event.key==='End' ? basketTab :
+   ['ArrowLeft','ArrowRight'].includes(event.key) ? (tab===menuTab?basketTab:menuTab) : null;
+  if(!target)return;
+  event.preventDefault();
+  showTab(target);
+  target.focus();
+ };
+}
 function renderMenu(){
- const active = category.value;
- menu.innerHTML = groups.filter(g=>active==='全部'||g.name===active).map(g=>`<section class="group"><h3><span aria-hidden="true">${g.icon}</span>${g.name}</h3><div class="items" style="--tile:${g.color}">${g.items.map(({id,icon,label})=>`<div class="card" data-id="${id}"><button class="pick" type="button"><span class="pic" aria-hidden="true">${icon}</span><span class="card-name"><span>${label}</span><span class="mark" aria-hidden="true"></span></span></button><span class="handle" aria-hidden="true" title="拖入購物籃">⠿</span></div>`).join('')}</div></section>`).join('');
+ menu.innerHTML = groups.map(g=>`<section class="group"><h3><span aria-hidden="true">${g.icon}</span>${g.name}</h3><div class="items" style="--tile:${g.color}">${g.items.map(({id,icon,label})=>`<div class="card" data-id="${id}"><button class="pick" type="button">${foodIcon(id,icon)}<span class="card-name"><span>${label}</span><span class="mark" aria-hidden="true"></span></span></button><span class="handle" aria-hidden="true" title="拖到購物籃分頁">⠿</span></div>`).join('')}</div></section>`).join('');
  updateCards();
 }
 function updateCards(){
@@ -122,12 +151,12 @@ function updateCards(){
  });
 }
 function renderBasket(){
- contents.innerHTML=basket.size?groups.map(({name,items})=>{
+ contents.innerHTML=basket.size?groups.map(({name,icon:groupIcon,items})=>{
   const selected=items.filter(item=>basket.has(item.id));
-  return selected.length?`<section class="group"><h3>${name}</h3><ul>${selected.map(({id,icon,label})=>`<li><span><span aria-hidden="true">${icon}</span> ${label}</span><button class="remove" data-id="${id}" aria-label="移除${label}">×</button></li>`).join('')}</ul></section>`:'';
+  return selected.length?`<section class="group"><h3><span aria-hidden="true">${groupIcon}</span>${name}</h3><ul>${selected.map(({id,icon,label})=>`<li><span class="basket-item">${foodIcon(id,icon)}<span>${label}</span></span><button class="remove" data-id="${id}" aria-label="移除${label}">×</button></li>`).join('')}</ul></section>`:'';
  }).join(''):'<p class="empty"><span class="empty-icon" aria-hidden="true">🧺</span>購物籃仲係空嘅。</p>';
  clear.disabled=!basket.size;
- dock.textContent=basket.size?`🧺 睇購物籃（${basket.size} 款）`:'🧺 睇購物籃';
+ basketTab.textContent=basket.size?`🧺 購物籃（${basket.size} 款）`:'🧺 購物籃';
 }
 function refresh(message){
  try { localStorage.setItem(key,JSON.stringify([...basket])); } catch {}
@@ -145,7 +174,6 @@ function remove(id){
  basket.delete(id);
  refresh('已移除'+items.get(id).label);
 }
-category.addEventListener('change',renderMenu);
 menu.addEventListener('click',event=>{
  const button=event.target.closest('.pick');
  if(!button)return;
@@ -164,7 +192,7 @@ clear.onclick=()=>{
  refresh('已清空購物籃');
  document.querySelector('#basket-title').focus();
 };
-const dropTarget=event=>document.elementFromPoint(event.clientX,event.clientY)?.closest('.basket,.dock');
+const dropTarget=event=>document.elementFromPoint(event.clientX,event.clientY)?.closest('#basket-tab');
 menu.addEventListener('pointerdown',event=>{
  const handle=event.target.closest('.handle');
  if(!handle||drag||event.button!==0)return;
@@ -182,7 +210,7 @@ function move(event){
  drag.ghost.style.left=event.clientX+'px';
  drag.ghost.style.top=event.clientY+'px';
  const target=dropTarget(event);
- document.querySelectorAll('.basket,.dock').forEach(el=>el.classList.toggle('over',el===target));
+ basketTab.classList.toggle('over',Boolean(target));
 }
 menu.addEventListener('pointermove',move);
 function finish(event){
@@ -193,17 +221,6 @@ function finish(event){
  document.querySelectorAll('.over').forEach(el=>el.classList.remove('over'));
 }
 for(const type of ['pointerup','pointercancel','lostpointercapture'])menu.addEventListener(type,finish);
-document.querySelector('#share').onclick=async()=>{
- const url=location.origin+location.pathname;
- try{
-  if(navigator.share){await navigator.share({title:document.title,url});return;}
-  await navigator.clipboard.writeText(url);
-  document.querySelector('#share').textContent='已複製連結';
-  status.textContent='已複製網頁連結';
- }catch(error){
-  if(error.name!=='AbortError')prompt('複製呢條網頁連結',url);
- }
-};
 renderMenu();
 renderBasket();
 </script>

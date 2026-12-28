@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="yue-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c31">
+<title>屋企買餸清單</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5eb;color:#183c31;font:1rem/1.5 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #ca612d;outline-offset:3px}.wrap{max-width:1040px;margin:auto;padding:0 18px}header{background:#183c31;color:#fff;padding:28px 0 34px}header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.7rem)}header p{color:#cee0aa;margin-top:5px}.share,.clear{border-radius:24px;min-height:44px;padding:6px 14px;font-size:.875rem}.share{background:#ddebba;border:0;color:#183c31;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px;padding-top:24px;padding-bottom:110px;align-items:start}.intro p,.empty{color:#506453}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 3px 8px;scrollbar-width:thin}.tabs button{white-space:nowrap;background:#fff;border:1px solid #dce4d4;border-radius:22px;padding:7px 13px;min-height:44px}.tabs [aria-pressed=true]{background:#234d3f;color:white}.group{margin-top:18px}.group h3{font-size:1rem;margin-bottom:7px}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{display:flex;background:#fff;border:1px solid #dce4d4;border-radius:13px;min-width:0;overflow:hidden}.card.selected{background:#e4efcf;border-color:#a6bc87}.pick{display:flex;align-items:center;gap:8px;text-align:left;flex:1;border:0;background:none;padding:8px;min-width:0;min-height:54px}.pic{font-size:1.15rem;flex-shrink:0}.mark{margin-left:auto;font-weight:bold}.handle{display:grid;place-items:center;padding:0 6px;border-left:1px solid #dce4d4;touch-action:none;cursor:grab;color:#557561;user-select:none}.basket{position:sticky;top:14px;background:#fff;border:1px solid #dce4d4;border-radius:18px;padding:16px;scroll-margin-top:14px}.basket.over,.dock.over{outline:3px solid #75a04b}.basket-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.clear{border:1px solid #dce4d4;background:white}.clear:disabled{opacity:.48;cursor:default}.empty{padding:22px 0}.basket ul{list-style:none;padding:0;margin:0}.basket li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #e6ebdf}.remove{border:0;background:none;min-height:44px;min-width:44px;font-size:1.25rem}.dock{display:none}.ghost{position:fixed;pointer-events:none;z-index:5;background:#ddebba;padding:8px 12px;border-radius:20px;transform:translate(10px,-115%);box-shadow:0 3px 12px #183c3140}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:700px){.layout{grid-template-columns:1fr;gap:22px}.basket{position:static;scroll-margin-bottom:85px}.dock{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:18px;right:18px;z-index:2;display:block;text-align:center;background:#183c31;color:#fff;text-decoration:none;border-radius:28px;padding:13px;box-shadow:0 4px 18px #183c3140}}@media(max-width:350px){.items{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><h1>屋企買餸清單</h1><p>出街買餸前，揀好今次要買嘅食材。</p></div><button class="share" id="share">分享網頁</button></div></header>
+<main class="wrap layout">
+<section aria-labelledby="menu-title"><div class="intro"><h2 id="menu-title">常用菜單</h2><p>撳食材加入，或者捉住 ⠿ 拖去購物籃。</p></div><nav class="tabs" aria-label="食材分類"></nav><div id="menu"></div></section>
+<section class="basket" id="basket" aria-labelledby="basket-title"><div class="basket-top"><h2 id="basket-title" tabindex="-1">今次購物籃</h2><button class="clear" id="clear">清空</button></div><div id="contents"></div></section>
+</main>
+<a class="dock" href="#basket">🧺 睇購物籃</a>
+<div class="sr" id="status" role="status"></div>
+<script>
+const groups = [
+ ['葉菜','🥬 生菜|🥬 娃娃菜|🌿 菜心|🥬 生菜包|🥬 白菜|🌿 芥蘭|🥬 椰菜|🌱 豆苗'],
+ ['花菜、莖菜同豆類','🥦 西蘭花|🥦 椰菜花|🌱 蘆筍|🌿 西芹|🌱 蒜心|🌱 韭黃|🫛 荷蘭豆|🫛 四季豆'],
+ ['瓜類','🥒 節瓜（細）|🥒 勝瓜|🥒 苦瓜|🍆 茄瓜|🥒 沙律青瓜（細）'],
+ ['椒類、番茄同粟米','🫑 三色椒|🍅 番茄|🍅 番茄仔|🌽 粟米|🌽 粟米仔'],
+ ['根莖同菇類','🥕 白蘿蔔|🥕 紅蘿蔔（有泥）|🍠 番薯（細）|🥔 薯仔|🍄 蘑菇'],
+ ['辛香料同香草','🧅 洋蔥|🧅 乾蔥|🧄 蒜頭|🫚 薑|🌱 蔥|🌱 京蔥|🌿 芫荽|🌿 香草（迷迭香、百里香）'],
+ ['生果','🍎 蘋果（艾菲、黃林）|🍈 木瓜'],
+ ['湯類','🥒 冬瓜|🥒 老黃瓜|🎋 蔗|🥬🥕 西洋菜＋紅蘿蔔|🥒🌽 節瓜＋粟米|🥬🍠 大芥菜＋紫番薯|🐟 魚湯料|🐖 豬肉湯料|🐔 雞湯料']
+].map(([name,items], group) => ({name,items:items.split('|').map((item,index) => {
+ const [icon,...label] = item.split(' ');
+ return {id:group+'-'+index,icon,label:label.join(' ')};
+})}));
+const items = new Map(groups.flatMap(group => group.items.map(item => [item.id,item])));
+const key = 'family-market-basket-v1';
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+const basket = new Set(Array.isArray(saved) ? saved.filter(id=>items.has(id)) : []);
+const menu = document.querySelector('#menu');
+const contents = document.querySelector('#contents');
+const clear = document.querySelector('#clear');
+const status = document.querySelector('#status');
+const tabs = document.querySelector('.tabs');
+const dock = document.querySelector('.dock');
+let active = '全部';
+let drag;
+function renderMenu(){
+ tabs.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.textContent===active)));
+ menu.innerHTML = groups.filter(g=>active==='全部'||g.name===active).map(g=>`<section class="group"><h3>${g.name}</h3><div class="items">${g.items.map(({id,icon,label})=>`<div class="card" data-id="${id}"><button class="pick" type="button"><span class="pic" aria-hidden="true">${icon}</span><span>${label}</span><span class="mark" aria-hidden="true"></span></button><span class="handle" aria-hidden="true">⠿</span></div>`).join('')}</div></section>`).join('');
+ updateCards();
+}
+function updateCards(){
+ menu.querySelectorAll('.card').forEach(card=>{
+  const selected=basket.has(card.dataset.id);
+  card.classList.toggle('selected',selected);
+  card.querySelector('.pick').setAttribute('aria-pressed',String(selected));
+  card.querySelector('.mark').textContent=selected?'✓':'+';
+ });
+}
+function renderBasket(){
+ contents.innerHTML=basket.size?groups.map(({name,items})=>{
+  const selected=items.filter(item=>basket.has(item.id));
+  return selected.length?`<section class="group"><h3>${name}</h3><ul>${selected.map(({id,icon,label})=>`<li><span><span aria-hidden="true">${icon}</span> ${label}</span><button class="remove" data-id="${id}" aria-label="移除${label}">×</button></li>`).join('')}</ul></section>`:'';
+ }).join(''):'<p class="empty">購物籃仲係空嘅。</p>';
+ clear.disabled=!basket.size;
+ dock.textContent=basket.size?`🧺 睇購物籃（${basket.size} 款）`:'🧺 睇購物籃';
+}
+function refresh(message){
+ try { localStorage.setItem(key,JSON.stringify([...basket])); } catch {}
+ updateCards();
+ renderBasket();
+ status.textContent=message;
+}
+function add(id){
+ if(!basket.has(id)){
+  basket.add(id);
+  refresh('已加入'+items.get(id).label);
+ }
+}
+function remove(id){
+ basket.delete(id);
+ refresh('已移除'+items.get(id).label);
+}
+['全部',...groups.map(g=>g.name)].forEach(name=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>{active=name;renderMenu();};
+ tabs.append(button);
+});
+menu.addEventListener('click',event=>{
+ const button=event.target.closest('.pick');
+ if(!button)return;
+ const id=button.closest('.card').dataset.id;
+ if(basket.has(id))remove(id);else add(id);
+});
+contents.addEventListener('click',event=>{
+ const button=event.target.closest('.remove');
+ if(!button)return;
+ remove(button.dataset.id);
+ (contents.querySelector('.remove')||document.querySelector('#basket-title')).focus();
+});
+clear.onclick=()=>{
+ if(!confirm('清空今次購物籃？'))return;
+ basket.clear();
+ refresh('已清空購物籃');
+ document.querySelector('#basket-title').focus();
+};
+const dropTarget=event=>document.elementFromPoint(event.clientX,event.clientY)?.closest('.basket,.dock');
+menu.addEventListener('pointerdown',event=>{
+ const handle=event.target.closest('.handle');
+ if(!handle||drag||event.button!==0)return;
+ const id=handle.closest('.card').dataset.id;
+ const ghost=document.createElement('div');
+ ghost.className='ghost';
+ ghost.textContent=items.get(id).icon+' '+items.get(id).label;
+ document.body.append(ghost);
+ handle.setPointerCapture(event.pointerId);
+ drag={id,ghost,pointer:event.pointerId};
+ move(event);
+});
+function move(event){
+ if(drag?.pointer!==event.pointerId)return;
+ drag.ghost.style.left=event.clientX+'px';
+ drag.ghost.style.top=event.clientY+'px';
+ const target=dropTarget(event);
+ document.querySelectorAll('.basket,.dock').forEach(el=>el.classList.toggle('over',el===target));
+}
+menu.addEventListener('pointermove',move);
+function finish(event){
+ if(drag?.pointer!==event.pointerId)return;
+ if(event.type==='pointerup'&&dropTarget(event))add(drag.id);
+ drag.ghost.remove();
+ drag=null;
+ document.querySelectorAll('.over').forEach(el=>el.classList.remove('over'));
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])menu.addEventListener(type,finish);
+document.querySelector('#share').onclick=async()=>{
+ const url=location.origin+location.pathname;
+ try{
+  if(navigator.share){await navigator.share({title:document.title,url});return;}
+  await navigator.clipboard.writeText(url);
+  document.querySelector('#share').textContent='已複製連結';
+  status.textContent='已複製網頁連結';
+ }catch(error){
+  if(error.name!=='AbortError')prompt('複製呢條網頁連結',url);
+ }
+};
+renderMenu();
+renderBasket();
+</script>
+</body>
+</html>

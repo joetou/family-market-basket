@@ -80,11 +80,11 @@ h1{font-size:clamp(1.2rem,4vw,2rem);line-height:1.2}
 const groups = [
  ['葉菜','🥬 生菜|🥬 娃娃菜|🌿 菜心|🥬 生菜包|🥬 白菜|🌿 芥蘭|🥬 椰菜|🌱 豆苗'],
  ['花菜、莖菜同豆類','🥦 西蘭花|🥦 椰菜花|🌱 蘆筍|🌿 西芹|🌱 蒜心|🌱 韭黃|🫛 荷蘭豆|🫛 四季豆'],
- ['瓜類','🥒 節瓜|🥒 勝瓜|🥒 苦瓜|🍆 茄瓜|🥒 沙律青瓜'],
+ ['瓜類','🥒 節瓜|🥒 勝瓜|🥒 苦瓜|🍆 茄瓜|🥒 沙律青瓜|🍈 木瓜'],
  ['椒類、番茄同粟米','🫑 三色椒|🍅 番茄|🍅 番茄仔|🌽 粟米|🌽 粟米仔'],
  ['根莖同菇類','🥕 白蘿蔔|🥕 紅蘿蔔（有泥）|🍠 番薯|🥔 薯仔|🍄 蘑菇'],
  ['辛香料同香草','🧅 洋蔥|🧅 乾蔥|🧄 蒜頭|🫚 薑|🌱 蔥|🌱 京蔥|🌿 芫荽|🌿 香草（迷迭香、百里香）'],
- ['生果','🍎 蘋果（艾菲、黃林）|🍈 木瓜'],
+ ['生果','🍎 蘋果（艾菲、黃林）|🍌 香蕉|🍊 橙'],
  ['湯類','🥒 冬瓜|🥒 老黃瓜|🎋 蔗|🥬🥕 西洋菜＋紅蘿蔔|🥒🌽 節瓜＋粟米|🥬🍠 大芥菜＋紫番薯|🐟 魚湯料|🐖 豬肉湯料|🐔 雞湯料']
 ].map(([name,items], group) => ({name,items:items.split('|').map((item,index) => {
  const [icon,...label] = item.split(' ');
@@ -97,9 +97,17 @@ groups.forEach((group,index)=>{
  group.color=categoryColors[index];
 });
 const items = new Map(groups.flatMap(group => group.items.map(item => [item.id,item])));
-const key = 'family-market-basket-v1';
+const key = 'family-market-basket-v2';
 let saved = [];
-try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
+try {
+ const current = localStorage.getItem(key);
+ if(current !== null){
+  saved = JSON.parse(current);
+ }else{
+  const previous = JSON.parse(localStorage.getItem('family-market-basket-v1'));
+  if(Array.isArray(previous))saved = previous.map(id=>id==='6-1'?'2-5':id);
+ }
+} catch {}
 const basket = new Set(Array.isArray(saved) ? saved.filter(id=>items.has(id)) : []);
 const menu = document.querySelector('#menu');
 const contents = document.querySelector('#contents');
@@ -112,11 +120,11 @@ const basketPanel = document.querySelector('#basket');
 const photos = [
  ['romaine','baby-napa','choy-sum','lettuce','bok-choy','gai-lan','cabbage','pea-shoots'],
  ['broccoli','cauliflower','asparagus','celery','garlic-scapes','yellow-chives','snow-peas','green-beans'],
- ['hairy-gourd','luffa','bitter-melon','eggplant','cucumber'],
+ ['hairy-gourd','luffa','bitter-melon','eggplant','cucumber','papaya'],
  ['bell-peppers','tomato','cherry-tomatoes','corn','baby-corn'],
  ['daikon','carrot','sweet-potato','potatoes','mushrooms'],
  ['onion','shallots','garlic','ginger','spring-onions','leek','cilantro','rosemary-thyme'],
- ['apples','papaya'],
+ ['apples','banana','orange'],
  ['winter-melon','mature-cucumber','sugarcane','watercress-carrot','gourd-corn','mustard-sweet-potato','fish','pork','chicken']
 ];
 let drag;
